@@ -217,5 +217,55 @@
       ]
     }
   ],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1188394392,
+    "repository": "jumpstartscaling/arc",
+    "revision": "c893111aa6f90a95bb4f2f78bf70c03a19cfeb47",
+    "tree": "a05bf9ee3c239109cc139a5fed667adc9cbc29df",
+    "source": "https://github.com/jumpstartscaling/arc/tree/c893111aa6f90a95bb4f2f78bf70c03a19cfeb47",
+    "tracked_paths": 96,
+    "operations": [
+      {
+        "operation": "Register the locations router",
+        "source": "https://github.com/jumpstartscaling/arc/blob/c893111aa6f90a95bb4f2f78bf70c03a19cfeb47/backend/app/api/v1/router.py#L10-L10",
+        "folder": "https://github.com/jumpstartscaling/arc/tree/c893111aa6f90a95bb4f2f78bf70c03a19cfeb47/backend/app/api/v1",
+        "line": 10
+      }
+    ],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification",
+      "Exact-line source review",
+      "Harris evidence tracing"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3",
+      "nl",
+      "sed"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse c893111aa6f90a95bb4f2f78bf70c03a19cfeb47^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only c893111aa6f90a95bb4f2f78bf70c03a19cfeb47 | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Read register the locations router",
+        "command": "git show c893111aa6f90a95bb4f2f78bf70c03a19cfeb47:backend/app/api/v1/router.py | nl -ba | sed -n '8,12p'"
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "source review",
+    "deployment_verified": false
+  }
 }
